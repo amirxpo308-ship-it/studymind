@@ -1,0 +1,17 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+users.db
+ai_memory.json
+profile.json
+goals.json
+progress.json
+game_data.json
+planner_data.json
+rooms_data.json
+quiz_rooms.json
+study_timers.json
+static/uploads/avatars/
