@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMind | Study Planner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080511;
+    --panel: #151025;
+    --panel2: #1c1430;
+    --purple: #a855f7;
+    --pink: #d946ef;
+    --text: #f7efff;
+    --muted: #a99ab9;
+    --border: #7541a455;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #7624bd30, transparent 30%),
+        radial-gradient(circle at 90% 80%, #2447a52a, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+header {
+    height: 75px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #100a20e8;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #e2c2ff;
+    text-shadow: 0 0 18px #a855f7;
+}
+
+.back-link {
+    color: #d9b5ff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 24px 60px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 25px;
+    border: 1px solid #a855f755;
+    background:
+        radial-gradient(circle at 85% 20%, #a855f744, transparent 35%),
+        linear-gradient(120deg, #32105c, #17102e 60%, #101b3c);
+    box-shadow: 0 15px 50px #0007, 0 0 35px #9333ea18;
+    margin-bottom: 28px;
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    left: 8%;
+    top: 15px;
+    font-size: 110px;
+    color: #ffffff0b;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #d9a8ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #d0c0e1;
+    font-size: 13px;
+    line-height: 2.2;
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    color: #ead7ff;
+    font-size: 11px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 23px;
+    background: linear-gradient(145deg, #1d1531, #110d20);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    box-shadow: 0 8px 25px #0004;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #b66cff;
+    box-shadow: 0 10px 30px #9333ea22;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #a855f725;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-value {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 7px;
+}
+
+.stat-description {
+    color: #9988ad;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* GENERAL PANELS */
+
+.panel {
+    padding: 27px;
+    border-radius: 21px;
+    background: linear-gradient(145deg, #19122aee, #100c1e);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 35px #0005;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #e2c2ff;
+    font-size: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    color: #d5c2e8;
+    font-size: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #70459a88;
+    background: #0c0918;
+    color: white;
+    outline: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+input:focus, select:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 15px #9333ea55;
+}
+
+select option {
+    background: #171027;
+}
+
+.primary-button {
+    padding: 13px 23px;
+    border: 1px solid #d8a4ff;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #7929e8, #c026d3);
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 18px #9333ea44;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #c026d3;
+}
+
+.add-button {
+    margin-top: 23px;
+}
+
+.message {
+    margin-top: 14px;
+    color: #d8b5ff;
+    font-size: 12px;
+    min-height: 20px;
+}
+
+/* DAILY PLAN */
+
+.daily-plan {
+    display: grid;
+    gap: 13px;
+}
+
+.plan-card {
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #24183b, #171126);
+    border: 1px solid #8b5bc055;
+    transition: .3s;
+}
+
+.plan-card:hover {
+    border-color: #b66cff;
+    transform: translateY(-2px);
+}
+
+.plan-card h3 {
+    color: #ead7ff;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.plan-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.detail-chip {
+    background: #a855f71c;
+    color: #d9baff;
+    border: 1px solid #a855f733;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.plan-total {
+    padding: 16px;
+    background: #8b35d51a;
+    border: 1px solid #a855f744;
+    border-radius: 13px;
+    color: #e4caff;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.timer-display {
+    color: #cda3ff;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 12px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty {
+    color: #a99ab9;
+    font-size: 12px;
+    text-align: center;
+    padding: 28px;
+    border: 1px dashed #7541a477;
+    border-radius: 15px;
+    line-height: 2;
+}
+
+.total-line {
+    margin-top: 15px;
+    color: #d9baff;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* SUBJECT CARDS */
+
+.subject-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.subject-card {
+    padding: 20px;
+    background: linear-gradient(145deg, #211735, #151023);
+    border: 1px solid #7040a455;
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    border-color: #b66cff;
+    box-shadow: 0 8px 25px #9333ea20;
+}
+
+.subject-title {
+    color: #e9d4ff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subject-date {
+    color: #a99ab9;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.subject-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.subject-tag {
+    font-size: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #a855f71c;
+    color: #d9baff;
+}
+
+.subject-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.action-button {
+    padding: 9px 13px;
+    border-radius: 9px;
+    border: 1px solid #8b5bc066;
+    background: #a855f71c;
+    color: #e0c5ff;
+    cursor: pointer;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.action-button:hover {
+    background: #9333ea55;
+}
+
+.delete-button {
+    color: #ff9aaf;
+    border-color: #ff638044;
+    background: #ff638015;
+}
+
+.delete-button:hover {
+    background: #ff638033;
+}
+
+.priority-line {
+    height: 6px;
+    border-radius: 20px;
+    background: #ffffff12;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.priority-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7929e8, #d946ef);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+    main {
+        padding: 22px 14px 40px;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-list {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 500px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 17px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🧠 StudyMind</div>
+    <a class="back-link" href="dashboard.html">← بازگشت به داشبورد</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">STUDYMIND • SMART LEARNING</div>
+            <h1>📚 برنامه‌ریزی هوشمند درسی</h1>
+            <p>
+                برای موفقیتت برنامه بساز، درس‌هایت را مدیریت کن و
+                با هر دقیقه مطالعه به هدف‌هایت نزدیک‌تر شو.
+            </p>
+            <div class="hero-tag">✨ مسیر موفقیت از همین‌جا شروع می‌شود</div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-label">درس‌های ثبت‌شده</div>
+            <div class="stat-value" id="totalSubjects">۰</div>
+            <div class="stat-description">تعداد درس‌های برنامه‌ریزی‌شده</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-label">نزدیک‌ترین امتحان</div>
+            <div class="stat-value" id="nearestExam">--</div>
+            <div class="stat-description" id="nearestExamName">هنوز امتحانی ثبت نشده</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-label">درس‌های نیازمند توجه</div>
+            <div class="stat-value" id="weakSubjects">۰</div>
+            <div class="stat-description">درس‌هایی با تسلط ضعیف</div>
+        </div>
+
+    </section>
+
+    <!-- ADD SUBJECT -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>➕ افزودن درس جدید</h2>
+                <p>اطلاعات درس و تاریخ امتحان را وارد کن.</p>
+            </div>
+        </div>
+
+        <form id="subjectForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="subjectName">نام درس</label>
+                    <input id="subjectName" type="text"
+                           placeholder="مثلاً ریاضی" required>
+                </div>
+
+                <div class="field">
+                    <label for="examDate">تاریخ امتحان</label>
+                    <input id="examDate" type="text"
+                           placeholder="مثلاً 1405/10/20" required>
+                </div>
+
+                <div class="field">
+                    <label for="mastery">میزان تسلط تو</label>
+                    <select id="mastery" required>
+                        <option value="1">ضعیف</option>
+                        <option value="2" selected>متوسط</option>
+                        <option value="3">قوی</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="primary-button add-button" type="submit">
+                افزودن درس ✨
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+    </section>
+
+    <!-- DAILY PLAN -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>🧠 برنامه هوشمند امروز</h2>
+                <p>پیشنهاد مطالعه بر اساس اولویت درس‌ها</p>
+            </div>
+            <span class="subject-tag">TODAY PLAN</span>
+        </div>
+
+        <div class="daily-plan" id="dailyPlan">
+            <div class="empty">در حال دریافت برنامه امروز...</div>
+        </div>
+
+    </section>
+
+    <!-- SUBJECTS -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>📋 درس‌های من</h2>
+                <p>مدیریت، ویرایش و بررسی اولویت درس‌ها</p>
+            </div>
+        </div>
+
+        <div class="subject-list" id="subjectList">
+            <div class="empty">در حال دریافت درس‌ها...</div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const form = document.getElementById("subjectForm");
+const list = document.getElementById("subjectList");
+const message = document.getElementById("message");
+
+let subjects = [];
+
+let studyInterval = null;
+let studyStartTime = null;
+let activeSubject = null;
+let activeTimerDisplay = null;
+let activeButton = null;
+let activeCard = null;
+
+
+// =====================================
+// LOAD SUBJECTS
+// =====================================
+
+async function loadSubjects() {
+    try {
+        const response = await fetch("/api/planner");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error("خطا در دریافت درس‌ها");
+        }
+
+        subjects = Array.isArray(data) ? data : [];
+
+        renderSubjects();
+        updateStatistics();
+
+    } catch (error) {
+        list.innerHTML =
+            '<div class="empty">خطا در دریافت درس‌ها از سرور!</div>';
+    }
+}
+
+
+// =====================================
+// STATISTICS
+// =====================================
+
+function updateStatistics() {
+
+    document.getElementById("totalSubjects").textContent =
+        subjects.length.toLocaleString("fa-IR");
+
+    const weakCount = subjects.filter(function(subject) {
+        return String(subject.mastery) === "1";
+    }).length;
+
+    document.getElementById("weakSubjects").textContent =
+        weakCount.toLocaleString("fa-IR");
+
+    const validSubjects = subjects.filter(function(subject) {
+        return subject.days_left !== null &&
+               subject.days_left !== undefined;
+    });
+
+    validSubjects.sort(function(a, b) {
+        return a.days_left - b.days_left;
+    });
+
+    const nearest = validSubjects[0];
+
+    if (nearest) {
+        document.getElementById("nearestExam").textContent =
+            nearest.days_left === 0 ? "امروز" :
+            nearest.days_left.toLocaleString("fa-IR") + " روز";
+
+        document.getElementById("nearestExamName").textContent =
+            nearest.name;
+    } else {
+        document.getElementById("nearestExam").textContent = "--";
+        document.getElementById("nearestExamName").textContent =
+            "هنوز امتحانی ثبت نشده";
+    }
+}
+
+
+// =====================================
+// ADD SUBJECT
+// =====================================
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("subjectName").value.trim();
+    const date = document.getElementById("examDate").value.trim();
+    const mastery = document.getElementById("mastery").value;
+
+    if (!name || !date) return;
+
+    try {
+        const response = await fetch("/api/planner", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                date: date,
+                mastery: mastery
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent =
+                result.error || "خطا در افزودن درس!";
+            return;
+        }
+
+        form.reset();
+
+        message.textContent = "درس با موفقیت ذخیره شد! 💜";
+
+        await loadSubjects();
+        await loadDailyPlan();
+
+    } catch (error) {
+        message.textContent = "ارتباط با سرور برقرار نشد!";
+    }
+});
+
+
+// =====================================
+// RENDER SUBJECTS
+// =====================================
+
+function renderSubjects() {
+
+    list.innerHTML = "";
+
+    if (subjects.length === 0) {
+        list.innerHTML =
+            '<div class="empty">هنوز درسی اضافه نکردی. از فرم بالا شروع کن! ✨</div>';
+        return;
+    }
+
+    subjects.forEach(function(subject) {
+
+        const card = document.createElement("div");
+        card.className = "subject-card";
+
+        const title = document.createElement("div");
+        title.className = "subject-title";
+        title.textContent = "📖 " + subject.name;
+
+        const date = document.createElement("div");
+        date.className = "subject-date";
+
+        if (subject.days_left === null ||
+            subject.days_left === undefined) {
+
+            date.textContent = "تاریخ امتحان: " + subject.date;
+
+        } else if (subject.days_left === 0) {
+
+            date.textContent = "🔥 امتحان امروز است!";
+
+        } else {
+
+            date.textContent =
+                "📅 " + subject.date +
+                " | " + subject.days_left + " روز باقی‌مانده";
+        }
+
+        const tags = document.createElement("div");
+        tags.className = "subject-tags";
+
+        const level = document.createElement("span");
+        level.className = "subject-tag";
+
+        level.textContent =
+            String(subject.mastery) === "1" ? "تسلط: ضعیف" :
+            String(subject.mastery) === "2" ? "تسلط: متوسط" :
+            "تسلط: قوی";
+
+        const priority = document.createElement("span");
+        priority.className = "subject-tag";
+        priority.textContent = "اولویت: " + (subject.priority ?? 0);
+
+        tags.append(level, priority);
+
+        const priorityLine = document.createElement("div");
+        priorityLine.className = "priority-line";
+
+        const priorityFill = document.createElement("div");
+        priorityFill.className = "priority-fill";
+
+        const priorityValue = Math.max(
+            0,
+            Math.min(100, Number(subject.priority) || 0)
+        );
+
+        priorityFill.style.width = priorityValue + "%";
+        priorityLine.appendChild(priorityFill);
+
+        const actions = document.createElement("div");
+        actions.className = "subject-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "action-button";
+        editButton.textContent = "✏️ ویرایش";
+
+        editButton.addEventListener("click", function() {
+            editSubject(subject);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "action-button delete-button";
+        deleteButton.textContent = "🗑️ حذف";
+
+        deleteButton.addEventListener("click", function() {
+            deleteSubject(subject);
+        });
+
+        actions.append(editButton, deleteButton);
+
+        card.append(
+            title,
+            date,
+            tags,
+            priorityLine,
+            actions
+        );
+
+        list.appendChild(card);
+    });
+}
+
+
+// =====================================
+// EDIT SUBJECT
+// =====================================
+
+async function editSubject(subject) {
+
+    const newName = prompt("نام جدید درس:", subject.name);
+
+    if (newName === null || !newName.trim()) return;
+
+    const newDate = prompt("تاریخ جدید امتحان:", subject.date);
+
+    if (newDate === null || !newDate.trim()) return;
+
+    const newMastery = prompt(
+        "میزان تسلط: 1 ضعیف، 2 متوسط، 3 قوی",
+        String(subject.mastery)
+    );
+
+    if (newMastery === null) return;
+
+    if (!["1", "2", "3"].includes(newMastery)) {
+        alert("میزان تسلط باید 1 یا 2 یا 3 باشد.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/planner/" + subject.id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: newName.trim(),
+                date: newDate.trim(),
+                mastery: newMastery
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent =
+                result.error || "ویرایش درس ناموفق بود.";
+            return;
+        }
+
+        message.textContent = "درس با موفقیت ویرایش شد! ✨";
+
+        await loadSubjects();
+        await loadDailyPlan();
+
+    } catch (error) {
+        message.textContent = "ارتباط با سرور برقرار نشد!";
+    }
+}
+
+
+// =====================================
+// DELETE SUBJECT
+// =====================================
+
+async function deleteSubject(subject) {
+
+    if (!confirm("از حذف درس «" + subject.name + "» مطمئنی؟")) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/planner/" + subject.id, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent =
+                result.error || "حذف درس ناموفق بود.";
+            return;
+        }
+
+        message.textContent = "درس حذف شد.";
+
+        await loadSubjects();
+        await loadDailyPlan();
+
+    } catch (error) {
+        message.textContent = "ارتباط با سرور برقرار نشد!";
+    }
+}
+
+
+// =====================================
+// DAILY PLAN
+// =====================================
+
+async function loadDailyPlan() {
+
+    const container = document.getElementById("dailyPlan");
+
+    try {
+        const response = await fetch("/api/planner/today");
+        const data = await response.json();
+
+        if (!response.ok) {
+            container.innerHTML =
+                '<div class="empty">خطا در دریافت برنامه!</div>';
+            return;
+        }
+
+        if (!data.plan || data.plan.length === 0) {
+            container.innerHTML =
+                '<div class="empty">' +
+                (data.message || "هنوز درسی ثبت نشده است.") +
+                '</div>';
+            return;
+        }
+
+        container.innerHTML = "";
+
+        data.plan.forEach(function(item) {
+
+            const card = document.createElement("div");
+            card.className = "plan-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "📚 " + item.name;
+
+            const details = document.createElement("div");
+            details.className = "plan-details";
+
+            const time = document.createElement("span");
+            time.className = "detail-chip";
+            time.textContent = "⏱️ " + item.minutes + " دقیقه";
+
+            const priority = document.createElement("span");
+            priority.className = "detail-chip";
+            priority.textContent = "⭐ اولویت: " + item.priority;
+
+            const days = document.createElement("span");
+            days.className = "detail-chip";
+            days.textContent =
+                item.days_left === 0 ?
+                "🔥 امتحان امروز" :
+                "📅 " + item.days_left + " روز باقی‌مانده";
+
+            details.append(time, priority, days);
+
+            const startButton = document.createElement("button");
+            startButton.className = "primary-button";
+            startButton.type = "button";
+            startButton.textContent = "▶ شروع مطالعه";
+
+            startButton.addEventListener("click", function() {
+                startStudy(item.name, startButton, card);
+            });
+
+            card.append(title, details, startButton);
+
+            container.appendChild(card);
+        });
+
+        const total = document.createElement("div");
+        total.className = "plan-total";
+        total.textContent =
+            "⏳ مجموع زمان پیشنهادی مطالعه: " +
+            data.total_minutes + " دقیقه";
+
+        container.appendChild(total);
+
+    } catch (error) {
+        container.innerHTML =
+            '<div class="empty">ارتباط با سرور برقرار نشد!</div>';
+    }
+}
+
+
+// =====================================
+// STUDY TIMER
+// =====================================
+
+function startStudy(subject, button, card) {
+
+    if (studyInterval !== null) {
+        alert("ابتدا جلسه مطالعه فعلی را متوقف کن!");
+        return;
+    }
+
+    activeSubject = subject;
+    activeButton = button;
+    activeCard = card;
+    studyStartTime = Date.now();
+
+    activeTimerDisplay = document.createElement("div");
+    activeTimerDisplay.className = "timer-display";
+    activeTimerDisplay.textContent = "⏱️ 00:00";
+
+    card.appendChild(activeTimerDisplay);
+
+    button.textContent = "⏹ توقف مطالعه";
+
+    function updateTimer() {
+
+        const seconds = Math.floor(
+            (Date.now() - studyStartTime) / 1000
+        );
+
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        activeTimerDisplay.textContent =
+            "⏱️ " +
+            String(minutes).padStart(2, "0") + ":" +
+            String(remainingSeconds).padStart(2, "0");
+    }
+
+    updateTimer();
+
+    studyInterval = setInterval(updateTimer, 1000);
+
+    button.onclick = stopStudy;
+}
+
+
+// =====================================
+// STOP STUDY AND SAVE
+// =====================================
+
+async function stopStudy() {
+
+    if (studyInterval === null) return;
+
+    clearInterval(studyInterval);
+    studyInterval = null;
+
+    const minutes = Math.floor(
+        (Date.now() - studyStartTime) / 60000
+    );
+
+    if (activeButton) {
+        activeButton.textContent = "▶ شروع مطالعه";
+        activeButton.onclick = null;
+        activeButton.disabled = false;
+    }
+
+    if (activeTimerDisplay) {
+        activeTimerDisplay.textContent =
+            "⏱️ زمان این جلسه: " + minutes + " دقیقه";
+    }
+
+    const subjectToSave = activeSubject;
+
+    activeSubject = null;
+    studyStartTime = null;
+    activeButton = null;
+    activeTimerDisplay = null;
+    activeCard = null;
+
+    if (minutes < 1) {
+        alert("برای ثبت مطالعه حداقل یک دقیقه زمان لازم است.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/study/session", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                subject: subjectToSave,
+                minutes: minutes
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.error || "خطا در ثبت مطالعه!");
+            return;
+        }
+
+        alert(
+            "آفرین! " + minutes +
+            " دقیقه مطالعه ثبت شد 💜"
+        );
+
+    } catch (error) {
+        alert("ارتباط با سرور برقرار نشد!");
+    }
+}
+
+
+// =====================================
+// INITIAL LOAD
+// =====================================
+
+loadSubjects();
+loadDailyPlan();
+
+</script>
+
+</body>
+</html>

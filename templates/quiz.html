@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMind Quiz</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #080318, #1d0b38);
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+h1 {
+    text-align: center;
+    color: #c49aff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #c8b9dc;
+    margin-bottom: 35px;
+}
+
+.panel {
+    background: #190d30;
+    border: 1px solid #6335a0;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #7446a9;
+    border-radius: 10px;
+    background: #0c061b;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7025d6, #a34df5);
+    color: white;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.room {
+    background: #261342;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.room button {
+    margin-top: 0;
+}
+
+#message {
+    margin: 15px 0;
+    color: #c49aff;
+    text-align: center;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏆 StudyMind Quiz Arena</h1>
+    <p class="subtitle">
+        Create a competition or join your friends!
+    </p>
+
+    <section class="panel">
+        <h2>✨ Create Competition</h2>
+
+        <label>Username</label>
+        <input id="createUsername" placeholder="Enter your username">
+
+        <label>Competition Name</label>
+        <input id="roomName" placeholder="My Quiz Room">
+
+        <label>Competition Category</label>
+        <select id="category" onchange="changeCategory()">
+            <option value="grade">Grade Competition</option>
+            <option value="general">General Knowledge</option>
+        </select>
+
+        <div id="gradeBox">
+            <label>Select Your Grade</label>
+            <select id="grade">
+                <option value="">Choose grade</option>
+                <option value="1">Grade 1</option>
+                <option value="2">Grade 2</option>
+                <option value="3">Grade 3</option>
+                <option value="4">Grade 4</option>
+                <option value="5">Grade 5</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+        </div>
+
+        <button onclick="createRoom()">Create Room</button>
+    </section>
+
+    <section class="panel">
+        <h2>🚀 Join With Room Code</h2>
+
+        <label>Username</label>
+        <input id="joinUsername" placeholder="Enter your username">
+
+        <label>Room Code</label>
+        <input id="roomCode" placeholder="Enter room code">
+
+        <button onclick="joinRoom()">Join Competition</button>
+    </section>
+
+    <section class="panel">
+        <h2>🌐 Available Competitions</h2>
+        <button onclick="loadRooms()">🔄 Refresh Rooms</button>
+        <div id="roomList">Loading rooms...</div>
+    </section>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+const message = document.getElementById("message");
+
+function changeCategory() {
+    const category = document.getElementById("category").value;
+
+    document.getElementById("gradeBox").style.display =
+        category === "grade" ? "block" : "none";
+}
+
+async function createRoom() {
+    const username = document.getElementById("createUsername").value.trim();
+    const name = document.getElementById("roomName").value.trim();
+    const category = document.getElementById("category").value;
+    const grade = document.getElementById("grade").value;
+
+    if (!username) {
+        message.textContent = "Please enter your username.";
+        return;
+    }
+
+    if (category === "grade" && !grade) {
+        message.textContent = "Please select your grade.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/quiz/rooms", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username,
+                name,
+                category,
+                grade
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = data.error || "Could not create room.";
+            return;
+        }
+
+        document.getElementById("joinUsername").value = username;
+        document.getElementById("roomCode").value = data.room.id;
+
+        message.textContent =
+            "Competition created! Room code: " + data.room.id;
+
+        loadRooms();
+
+    } catch (error) {
+        message.textContent = "Server connection error.";
+    }
+}
+
+async function joinRoom() {
+    const username = document.getElementById("joinUsername").value.trim();
+    const room_id = document.getElementById("roomCode").value.trim();
+
+    if (!username || !room_id) {
+        message.textContent = "Enter username and room code.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/quiz/rooms/join", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, room_id})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = data.error || "Could not join room.";
+            return;
+        }
+
+        message.textContent =
+            "Successfully joined! Room: " + data.room.name;
+
+    } catch (error) {
+        message.textContent = "Server connection error.";
+    }
+}
+
+async function loadRooms() {
+    const list = document.getElementById("roomList");
+
+    try {
+        const response = await fetch("/api/quiz/rooms");
+        const rooms = await response.json();
+
+        list.innerHTML = "";
+
+        if (rooms.length === 0) {
+            list.textContent = "No available competitions yet.";
+            return;
+        }
+
+        rooms.forEach(room => {
+            const item = document.createElement("div");
+            item.className = "room";
+
+            const info = document.createElement("div");
+            info.textContent =
+                room.name + " | " +
+                (room.category === "general"
+                    ? "General Knowledge"
+                    : "Grade " + room.grade) +
+                " | Host: " + room.host +
+                " | Players: " + room.players;
+
+            const button = document.createElement("button");
+            button.textContent = "Join";
+
+            button.onclick = () => {
+                document.getElementById("roomCode").value = room.id;
+                document.getElementById("joinUsername").focus();
+            };
+
+            item.appendChild(info);
+            item.appendChild(button);
+            list.appendChild(item);
+        });
+
+    } catch (error) {
+        list.textContent = "Could not load competitions.";
+    }
+}
+
+changeCategory();
+loadRooms();
+
+</script>
+
+</body>
+</html>

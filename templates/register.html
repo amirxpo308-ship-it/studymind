@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMind - Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #080318, #211044);
+            color: white;
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(180,130,255,0.25);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #c69aff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5bdd8;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #e8dcff;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #60428c;
+            border-radius: 10px;
+            background: #160d29;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #b77aff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8b45e8, #bd72ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            color: #ff9b9b;
+        }
+
+        .login-link {
+            margin-top: 22px;
+            text-align: center;
+            color: #c5bdd8;
+        }
+
+        a {
+            color: #c69aff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+        <h1>🧠 StudyMind</h1>
+        <p class="subtitle">Create your student account</p>
+
+        <form id="registerForm">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                minlength="3"
+                maxlength="30"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="254"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Create Account</button>
+
+            <p id="message"></p>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+            message.textContent = "Creating account...";
+
+            const userData = {
+                username: document.getElementById("username").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value
+            };
+
+            try {
+                const response = await fetch("/api/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = result.error || "Registration failed.";
+                    return;
+                }
+
+                message.style.color = "#8dffb0";
+                message.textContent = "Account created successfully!";
+
+                setTimeout(() => {
+                    window.location.href = "/login";
+                }, 1200);
+
+            } catch (error) {
+                message.style.color = "#ff9b9b";
+                message.textContent = "Could not connect to the server.";
+            }
+        });
+    </script>
+
+</body>
+</html>

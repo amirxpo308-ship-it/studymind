@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMind</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: #080318;
+}
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+.start {
+    position: absolute;
+    left: 73%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding:  20px 70px;
+    padding-right: 70px;
+     padding-left :85px;
+    background: rgb(110, 24, 248);
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius:  60px;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 25px rgba(145,76,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.start:hover {
+    background: #a56aff;
+    transform: translate(-50%, -55%);
+    box-shadow: 0 8px 30px rgba(145,76,255,0.55);
+}
+
+.start:hover {
+    transform: translate(-50%, -55%);
+    box-shadow: 0 0 25px #a855f7, 0 0 50px #6d28d9;
+}
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background: rgba(8, 3, 24, 0.12);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    text-shadow: 0 0 15px #a855f7;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navbar nav a {
+    position: relative;
+    color: #eee8ff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #b77aff;
+    transition: width 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #c99aff;
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+@media (max-width: 700px) {
+    .navbar {
+        padding: 15px 4%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+.navbar nav a.active {
+    color: #c084fc;
+}
+
+.navbar nav a.active::after {
+    width: 100%;
+}
+.bottom-button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #6804f4;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    z-index: 5;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.bottom-button:hover {
+    background: #a56aff;
+    transform: translate(-50%, -55%);
+}
+
+/* View Stats */
+.stats-button {
+    left: 90%;
+    top: 85%;
+    width: 189px;
+    padding: 15px;
+    font-size: 20px;
+}
+
+/* Play Now */
+.games-button {
+    left: 58%;
+    top: 85%;
+    width: 178px;
+    padding: 15px;
+    font-size: 20px;
+}
+
+/* Start Chat */
+.ai-chat-button {
+    left: 26%;
+    top: 85%;
+    width: 200px;
+    padding: 16px;
+    font-size: 22px;
+}
+</style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🧠 StudyMind</div>
+
+ <nav>
+    <a href="/" class="active">Home</a>
+    <a href="/ai">AI Assistant</a>
+    <a href="/planner">Study Planner</a>
+    <a href="/stats">Progress</a>
+    <a href="/games">Games</a>
+    <a href="/rooms">Study Rooms</a>
+</nav>
+    </header>
+<div class="hero">
+ <img src="{{ url_for('static', filename='images/studymind-home.png') }}" alt="StudyMind">
+  <a class="start" href="/dashboard">Get Started</a>
+
+<a class="bottom-button stats-button" href="/stats">View Stats</a>
+
+<a class="bottom-button games-button" href="/games">Play Now</a>
+
+<a class="bottom-button ai-chat-button" href="/ai">Start Chat</a>>
+</div>
+
+</body>
+</html>

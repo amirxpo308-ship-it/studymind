@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMind - Competition Room</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080318;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #b98aff;
+            text-align: center;
+        }
+
+        .panel {
+            background: #180b30;
+            border: 1px solid #7135c9;
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        #players {
+            margin-top: 15px;
+        }
+
+        .player {
+            background: #29134a;
+            padding: 13px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🏆 StudyMind Competition</h1>
+
+        <div class="panel">
+            <h2>👥 Players</h2>
+            <div id="players">
+                Loading players...
+            </div>
+            <button id="startButton" onclick="startCompetition()" style="
+    background: linear-gradient(90deg, #7900ff, #a855f7);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+">
+    🚀 Start Competition
+</button>
+
+<p id="competitionStatus">Waiting for players...</p>
+            <p id="roomInfo">Room ID: {{ room_id }}</p>
+
+<button onclick="loadPlayers()" style="
+    background:#7900ff;
+    color:white;
+    border:0;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+">
+    🔄 Refresh Players
+</button>
+        </div>
+    </div>
+    <script>
+const roomId = "{{ room_id }}";
+
+async function loadPlayers() {
+    const response = await fetch(`/api/quiz/rooms/${roomId}`);
+    const data = await response.json();
+
+    const box = document.getElementById("players");
+
+    if (!response.ok) {
+        box.textContent = data.error || "Could not load players.";
+        return;
+    }
+
+    box.innerHTML = "";
+
+    data.players.forEach(player => {
+        const div = document.createElement("div");
+        div.className = "player";
+        div.textContent = "👤 " + player;
+        box.appendChild(div);
+    });
+
+    // Update competition status
+    const statusBox = document.getElementById("competitionStatus");
+    const startButton = document.getElementById("startButton");
+
+    if (data.status === "playing") {
+        statusBox.textContent = "🚀 Competition Started!";
+        startButton.style.display = "none";
+    } else {
+        statusBox.textContent = "⏳ Waiting for players...";
+    }
+}
+async function startCompetition() {
+    console.log("START BUTTON CLICKED");
+    try {
+        const response = await fetch(`/api/quiz/rooms/${roomId}`);
+        const room = await response.json();
+
+        if (!response.ok) {
+            alert(room.error || "Could not load room.");
+            return;
+        }
+
+        const username = room.host;
+
+        const startResponse = await fetch(
+            `/api/quiz/rooms/${roomId}/start`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ username: username })
+            }
+        );
+        console.log("START RESPONSE:", startResponse.status);
+
+        const result = await startResponse.json();
+
+        if (!startResponse.ok) {
+            alert(result.error || "Could not start competition.");
+            return;
+        }
+
+        await loadPlayers();
+
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+}
+
+   loadPlayers();
+setInterval(loadPlayers, 3000);
+</script>
+</body>
+</html>

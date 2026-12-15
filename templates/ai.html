@@ -1,0 +1,1578 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMind AI TEST 123</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080611;
+    --panel: #120d20;
+    --card: #1b1230;
+    --text: #f8f4ff;
+    --muted: #a99bbd;
+    --border: #ffffff14;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+}
+body.light-theme {
+    background:
+        radial-gradient(ellipse at 5% 10%, #b56affcc, transparent 38%),
+        radial-gradient(ellipse at 90% 20%, #579bffbb, transparent 35%),
+        radial-gradient(ellipse at 50% 90%, #f05ba8bb, transparent 40%),
+        linear-gradient(135deg, #e9d5ff, #c7d2fe, #fbcfe8);
+
+    background-attachment: fixed;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: .3s;
+}
+
+header {
+    height: 70px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--purple-light);
+}
+
+header a {
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    padding: 25px 18px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+}
+
+.sidebar h3 {
+    margin-bottom: 22px;
+    color: var(--purple-light);
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.chat {
+    max-width: 950px;
+    margin: auto;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 15px 45px #00000020;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.chat-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.online-status {
+    color: #22c55e;
+    font-size: 13px;
+}
+
+.chat-messages {
+    flex: 0 1 auto;
+    min-height: 180px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 15px 5px;
+}
+.ai-message,
+.user-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 90%;
+}
+
+.ai-message {
+    align-self: flex-end;
+}
+
+.user-message {
+    align-self: flex-start;
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    border-radius: 50%;
+}
+
+.message {
+    padding: 14px 17px;
+    border-radius: 16px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.ai-message .message {
+    background: var(--card);
+    color: var(--text);
+}
+
+.user-message .message {
+    background: var(--purple);
+    color: white;
+}
+
+.typing {
+    color: var(--purple-light);
+    font-size: 13px;
+    padding: 10px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    outline: none;
+    background: var(--card);
+    color: var(--text);
+}
+
+.input-area input:focus {
+    border-color: var(--purple);
+}
+
+button {
+    font-family: inherit;
+}
+
+.input-area button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 13px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.input-area button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.chat-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.theme-button {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
+
+@media(max-width:600px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .chat {
+        padding: 14px;
+    }
+
+    .welcome h1 {
+        font-size: 20px;
+    }
+}
+
+/* ===== STUDYMIND PREMIUM RGB DESIGN ===== */
+
+body {
+    background:
+        radial-gradient(ellipse at 10% 10%, #782bff35, transparent 35%),
+        radial-gradient(ellipse at 90% 85%, #00d9ff25, transparent 35%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 0%, #a855f718, transparent 45%);
+}
+
+header {
+    backdrop-filter: blur(20px);
+    box-shadow: 0 5px 30px #00000012;
+}
+
+.logo {
+    background: linear-gradient(90deg, #c084fc, #38bdf8, #e879f9);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rgbText 5s linear infinite;
+}
+
+@keyframes rgbText {
+    to { background-position: 200% center; }
+}
+
+.sidebar {
+    backdrop-filter: blur(25px);
+    box-shadow: 5px 0 35px #8b5cf620;
+}
+
+.sidebar button {
+    transition: .25s ease;
+}
+
+.sidebar button:hover {
+    transform: translateX(-5px);
+    border-color: #a855f7;
+    box-shadow: 0 0 18px #a855f744;
+}
+
+.chat {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(25px);
+    box-shadow:
+        0 15px 50px #00000020,
+        0 0 30px #a855f718;
+}
+
+.chat::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 8%;
+    width: 84%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a855f7,
+        #22d3ee,
+        #ec4899,
+        transparent
+    );
+    background-size: 200% 100%;
+    animation: rgbLine 5s linear infinite;
+}
+
+@keyframes rgbLine {
+    to { background-position: 200% 0; }
+}
+
+.avatar {
+    border: 1px solid #a855f766;
+    box-shadow: 0 0 15px #a855f733;
+}
+
+.ai-message .message {
+    border: 1px solid #a855f733;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.user-message .message {
+    background: linear-gradient(120deg, #7c3aed, #a855f7, #2563eb);
+    box-shadow: 0 5px 20px #8b5cf744;
+}
+
+.input-area input {
+    transition: .25s;
+}
+
+.input-area input:focus {
+    box-shadow: 0 0 0 3px #a855f722, 0 0 22px #a855f733;
+}
+
+.input-area button {
+    background: linear-gradient(110deg, #7c3aed, #a855f7, #2563eb);
+    background-size: 200% auto;
+    box-shadow: 0 5px 20px #8b5cf755;
+    transition: .3s;
+}
+
+.input-area button:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+}
+
+/* Light theme refinements */
+
+body.light-theme {
+    background:
+        radial-gradient(ellipse at 10% 10%, #c084fc35, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #38bdf835, transparent 38%),
+        #f7f4ff;
+}
+
+body.light-theme .sidebar,
+body.light-theme header,
+body.light-theme .chat {
+    background-color: rgba(255,255,255,.78);
+}
+
+body.light-theme .sidebar {
+    box-shadow: 5px 0 30px #8b5cf715;
+}
+
+body.light-theme .chat {
+    border-color: #d9c5ef;
+    box-shadow: 0 15px 45px #8b5cf720;
+}
+
+/* ===== STUDYMIND ROBOT HERO ===== */
+
+.welcome-hero {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 35px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid #a855f766;
+    background:
+        radial-gradient(circle at 15% 50%, #8b5cf644, transparent 35%),
+        linear-gradient(120deg, var(--panel), var(--card));
+    box-shadow: 0 0 35px #8b5cf722;
+}
+
+.hero-content {
+    max-width: 580px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #a855f7;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.hero-content h1 span {
+    color: #a855f7;
+}
+
+.hero-content p {
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 14px;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.hero-tags span {
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: var(--card);
+    border: 1px solid #a855f744;
+    font-size: 12px;
+}
+
+/* Robot */
+
+.hero-robot {
+    width: 190px;
+    height: 210px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: robotFloat 3s ease-in-out infinite;
+}
+
+.robot-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #8b5cf744;
+    filter: blur(35px);
+}
+
+.robot-face {
+    width: 145px;
+    height: 115px;
+    position: relative;
+    z-index: 2;
+    border-radius: 42px;
+    background: linear-gradient(145deg, #ffffff, #dce5ff);
+    border: 4px solid #b9a2ff;
+    box-shadow:
+        0 0 15px #8b5cf7,
+        0 0 35px #22d3ee77,
+        inset 0 -8px 15px #a5b4fc66;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.robot-eyes {
+    display: flex;
+    gap: 32px;
+}
+
+.robot-eyes span {
+    width: 15px;
+    height: 23px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 12px #22d3ee;
+}
+
+.robot-smile {
+    width: 25px;
+    height: 12px;
+    margin-top: 12px;
+    border-bottom: 3px solid #8b5cf7;
+    border-radius: 50%;
+}
+
+.robot-chest {
+    width: 62px;
+    height: 62px;
+    margin-top: 8px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #21103e, #432078);
+    border: 2px solid #a855f7;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #22d3ee;
+    box-shadow: 0 0 20px #a855f799;
+}
+
+@keyframes robotFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Light theme */
+
+body.light-theme .welcome-hero {
+    background:
+        radial-gradient(circle at 15% 50%, #c084fc55, transparent 40%),
+        linear-gradient(120deg, #ffffff, #eee5ff);
+    border-color: #d8b4fe;
+    box-shadow: 0 12px 35px #a855f722;
+}
+
+body.light-theme .hero-tags span {
+    background: #ffffffcc;
+    color: #633b91;
+}
+
+@media(max-width:650px) {
+    .welcome-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 18px;
+    }
+
+    .hero-robot {
+        order: -1;
+    }
+
+    .hero-tags {
+        justify-content: center;
+    }
+}
+
+/* ===== AI SMART SUGGESTIONS ===== */
+
+.suggestions {
+    margin: 15px 0 20px;
+}
+
+.suggestions h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    color: var(--purple-light);
+}
+
+.suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.suggestion-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 125px;
+    padding: 17px;
+    text-align: right;
+    border-radius: 17px;
+    border: 1px solid #a855f744;
+    background: linear-gradient(145deg, var(--card), var(--panel));
+    color: var(--text);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.suggestion-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #a855f7, #22d3ee, #ec4899);
+    opacity: .8;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    box-shadow:
+        0 8px 25px #a855f733,
+        0 0 15px #22d3ee22;
+}
+
+.suggestion-card span {
+    font-size: 25px;
+}
+
+.suggestion-card strong {
+    font-size: 13px;
+}
+
+.suggestion-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+body.light-theme .suggestion-card {
+    background: linear-gradient(145deg, #ffffff, #f0e7ff);
+    border-color: #d9c5ef;
+    box-shadow: 0 5px 16px #a855f715;
+}
+
+@media(max-width:700px) {
+    .suggestion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Chat History */
+.history-section {
+    margin-top: 28px;
+}
+
+.history-section h4 {
+    color: var(--purple-light);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #a855f766;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #7c3aed, #a855f7);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px #a855f755;
+}
+
+.history-empty {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    text-align: center;
+    padding: 15px 5px;
+}
+
+body.light-theme .new-chat-btn {
+    box-shadow: 0 5px 15px #a855f722;
+}
+/* ===== MOBILE RESPONSIVE IMPROVEMENTS ===== */
+
+@media (max-width: 600px) {
+    header {
+        height: auto;
+        min-height: 65px;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    header a {
+        font-size: 12px;
+    }
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .welcome-hero {
+        min-height: auto;
+        gap: 15px;
+    }
+
+    .hero-robot {
+        transform: scale(.85);
+    }
+
+    .chat {
+        min-height: 500px;
+    }
+
+    .input-area button {
+        padding: 12px 16px;
+    }
+}
+/* ===== PREMIUM CHAT HEADER ===== */
+
+.chat-header h2 {
+    font-size: 20px;
+    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.chat-header p {
+    line-height: 1.8;
+}
+
+.online-status {
+    padding: 9px 13px;
+    border: 1px solid #22c55e55;
+    border-radius: 30px;
+    background: #22c55e12;
+    box-shadow: 0 0 15px #22c55e22;
+    white-space: nowrap;
+}
+
+body.light-theme .online-status {
+    background: #dcfce7;
+    color: #15803d;
+}
+/* ===== PREMIUM AI MESSAGE ===== */
+
+.ai-message .message {
+    border-radius: 18px 5px 18px 18px;
+    position: relative;
+    transition: .25s ease;
+}
+
+.ai-message .message:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #a855f733;
+}
+
+.user-message .message {
+    border-radius: 5px 18px 18px 18px;
+}
+
+.avatar {
+    transition: .3s ease;
+}
+
+.ai-message:hover .avatar {
+    transform: rotate(-8deg) scale(1.08);
+}
+/* ===== PREMIUM INPUT AREA ===== */
+
+.input-area {
+    padding: 10px;
+    border: 1px solid #a855f733;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 5px 25px #8b5cf711;
+}
+
+.input-area input {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.input-area input:focus {
+    box-shadow: none;
+}
+
+.input-area button {
+    min-width: 90px;
+    border-radius: 13px;
+}
+
+.input-area:focus-within {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px #a855f722,
+                0 0 25px #a855f733;
+}
+/* ===== PREMIUM SUGGESTION CARDS ===== */
+
+.suggestion-card {
+    min-height: 140px;
+    border-radius: 20px;
+    transition: all .3s ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #22d3ee;
+    box-shadow:
+        0 12px 30px #8b5cf733,
+        0 0 18px #22d3ee33;
+}
+
+.suggestion-card span {
+    filter: drop-shadow(0 0 8px #a855f7);
+}
+
+.suggestion-card strong {
+    font-size: 14px;
+}
+
+.suggestion-card small {
+    line-height: 1.8;
+}
+/* ===== ROBOT RGB GLOW ===== */
+
+.hero-robot::before {
+    content: "";
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border: 2px solid #a855f766;
+    border-radius: 50%;
+    animation: robotRing 5s linear infinite;
+}
+
+.hero-robot::after {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border: 1px dashed #22d3ee88;
+    border-radius: 50%;
+    animation: robotRing 8s linear infinite reverse;
+}
+
+@keyframes robotRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.robot-face {
+    transition: .3s ease;
+}
+
+.hero-robot:hover .robot-face {
+    transform: scale(1.07);
+    box-shadow:
+        0 0 25px #8b5cf7,
+        0 0 55px #22d3ee99;
+}
+/* ===== LIGHT THEME PREMIUM DETAILS ===== */
+
+body.light-theme .ai-message .message {
+    background: linear-gradient(135deg, #ffffff, #f1eaff);
+    color: #28143f;
+    border-color: #d8b4fe;
+}
+
+body.light-theme .suggestions h3,
+body.light-theme .sidebar h3,
+body.light-theme .history-section h4 {
+    color: #7c3aed;
+}
+
+body.light-theme .hero-content h1 {
+    color: #28143f;
+}
+
+body.light-theme .hero-label {
+    color: #7c3aed;
+}
+
+body.light-theme .input-area {
+    background: #ffffff;
+    border-color: #d8b4fe;
+}
+
+body.light-theme .input-area input {
+    color: #28143f;
+}
+/* ===== HERO TAGS HOVER EFFECT ===== */
+
+.hero-tags span {
+    transition: all .3s ease;
+    cursor: default;
+}
+
+.hero-tags span:hover {
+    transform: translateY(-4px);
+    border-color: #22d3ee;
+    box-shadow: 0 5px 18px #a855f744;
+}
+
+body.light-theme .hero-tags span:hover {
+    background: #ffffff;
+    box-shadow: 0 5px 18px #8b5cf733;
+}
+/* ===== AI THINKING ANIMATION ===== */
+
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: typingPulse 1.4s ease-in-out infinite;
+}
+
+.typing[hidden] {
+    display: none;
+}
+
+@keyframes typingPulse {
+    0%, 100% {
+        opacity: .45;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+/* ===== STUDYMIND 3D ROBOT IMAGE ===== */
+
+.hero-robot {
+    width: 420px;
+    height: 270px;
+    flex-shrink: 0;
+    position: relative;
+    animation: robotFloat 4s ease-in-out infinite;
+}
+
+.robot-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: screen;
+    filter:
+        drop-shadow(0 0 20px #8b5cf7)
+        drop-shadow(0 0 35px #22d3ee66);
+    border-radius: 22px;
+}
+
+.hero-robot::before,
+.hero-robot::after {
+    display: none;
+}
+
+@media(max-width:650px) {
+    .hero-robot {
+        width: 100%;
+        max-width: 360px;
+        height: 230px;
+    }
+}
+/* ===== AI LIGHT THEME RGB BACKGROUND ===== */
+
+body.light-theme {
+    background:
+        radial-gradient(ellipse at 5% 10%, #c084fc99, transparent 38%),
+        radial-gradient(ellipse at 90% 20%, #60a5fa88, transparent 35%),
+        radial-gradient(ellipse at 50% 90%, #f472b688, transparent 40%),
+        linear-gradient(135deg, #f3e8ff, #e0e7ff, #fce7f3);
+
+    background-attachment: fixed;
+}
+
+/* نورپردازی پس‌زمینه */
+body.light-theme::before {
+    background:
+        radial-gradient(circle at 20% 30%, #a855f755, transparent 35%),
+        radial-gradient(circle at 80% 70%, #38bdf855, transparent 35%),
+        radial-gradient(circle at 50% 50%, #ec489933, transparent 45%);
+    animation: lightBackgroundGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes lightBackgroundGlow {
+    from {
+        opacity: .45;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+/* ===== AI HEADER RGB GLOW ===== */
+
+body.light-theme header {
+    background: linear-gradient(
+        110deg,
+        #ffffffee,
+        #e9d5ffed,
+        #dbeafeed,
+        #fce7f3ed
+    );
+
+    border-bottom: 2px solid #a855f7aa;
+
+    box-shadow:
+        0 5px 20px #a855f755,
+        0 0 35px #38bdf855,
+        0 0 55px #ec489933;
+
+    position: relative;
+    z-index: 5;
+}
+
+body.light-theme .logo {
+    filter: drop-shadow(0 0 8px #a855f799);
+}
+
+body.light-theme header a {
+    color: #6b21a8;
+    font-weight: bold;
+    transition: .3s;
+}
+
+body.light-theme header a:hover {
+    color: #2563eb;
+    text-shadow: 0 0 12px #60a5fa;
+}
+/* ===== AI LIGHT SIDEBAR RGB ===== */
+
+body.light-theme .sidebar {
+    background: linear-gradient(
+        160deg,
+        #f3e8ff,
+        #dbeafe,
+        #fce7f3,
+        #ede9fe
+    );
+
+    border-left: 2px solid #a855f799;
+
+    box-shadow:
+        -8px 0 25px #a855f744,
+        0 0 35px #38bdf833,
+        inset 0 0 25px #ffffff99;
+}
+
+body.light-theme .sidebar h3,
+body.light-theme .history-section h4 {
+    color: #7e22ce;
+    text-shadow: 0 0 12px #c084fc99;
+}
+
+body.light-theme .sidebar p {
+    color: #553477;
+}
+
+body.light-theme .history-empty {
+    color: #765194;
+}
+
+body.light-theme .sidebar button {
+    background: linear-gradient(120deg, #ffffff, #e9d5ff, #dbeafe);
+    border-color: #c084fc;
+    box-shadow: 0 4px 15px #a855f733;
+}
+
+body.light-theme .sidebar button:hover {
+    background: linear-gradient(120deg, #d8b4fe, #bfdbfe, #fbcfe8);
+    box-shadow:
+        0 0 15px #a855f788,
+        0 0 30px #38bdf855;
+}
+/* ===== AI LIGHT CHAT RGB ===== */
+
+body.light-theme .chat {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3e8ff,
+        #e0e7ff,
+        #fce7f3
+    );
+
+    border: 2px solid #c084fc;
+
+    box-shadow:
+        0 0 18px #a855f755,
+        0 0 35px #60a5fa55,
+        0 0 50px #ec489944,
+        0 15px 45px #8b5cf733;
+}
+
+body.light-theme .chat-header {
+    border-bottom: 1px solid #c084fc77;
+    padding-bottom: 15px;
+}
+
+body.light-theme .chat-header h2 {
+    filter: drop-shadow(0 0 7px #a855f766);
+}
+
+body.light-theme .chat-footer {
+    color: #70449a;
+}
+/* ===== AI LIGHT MESSAGE RGB ===== */
+
+body.light-theme .message {
+    border: 1px solid #c084fc88;
+    box-shadow: 0 4px 15px #a855f722;
+}
+
+body.light-theme .user-message {
+    background: linear-gradient(120deg, #e9d5ff, #dbeafe, #fce7f3);
+    color: #3b1760;
+    box-shadow: 0 0 15px #a855f744, 0 0 25px #60a5fa33;
+}
+
+body.light-theme .bot-message {
+    background: linear-gradient(120deg, #ffffff, #f3e8ff, #e0e7ff);
+    color: #28143f;
+    box-shadow: 0 0 15px #a855f733, 0 0 25px #38bdf833;
+}
+/* ===== AI LIGHT INPUT RGB ===== */
+
+body.light-theme .chat-input,
+body.light-theme .input-area {
+    border: 2px solid #c084fc;
+    box-shadow:
+        0 0 12px #a855f755,
+        0 0 25px #60a5fa44;
+}
+
+body.light-theme .chat-input input,
+body.light-theme .input-area input {
+    color: #28143f;
+}
+
+body.light-theme .chat-input button,
+body.light-theme .input-area button {
+    background: linear-gradient(110deg, #7c3aed, #2563eb, #db2777);
+    color: white;
+    box-shadow: 0 0 15px #a855f777;
+    transition: .3s ease;
+}
+
+body.light-theme .chat-input button:hover,
+body.light-theme .input-area button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 18px #a855f7,
+        0 0 30px #38bdf8,
+        0 0 40px #ec4899;
+}
+/* ===== STRONG LIGHT THEME CARDS ===== */
+
+body.light-theme .chat,
+body.light-theme .sidebar,
+body.light-theme .suggestion,
+body.light-theme .message {
+    border: 2px solid #a855f7aa;
+    box-shadow:
+        0 0 15px #a855f755,
+        0 0 30px #3b82f655,
+        0 0 40px #ec489933;
+}
+
+body.light-theme .chat {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e9d5ff,
+        #dbeafe,
+        #fce7f3
+    );
+}
+
+body.light-theme .suggestion:hover {
+    background: linear-gradient(120deg, #d8b4fe, #93c5fd, #f9a8d4);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🧠 StudyMind AI</div>
+
+    <a href="/dashboard">بازگشت به داشبورد ←</a>
+</header>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <h3>✨ فضای هوشمند</h3>
+<div class="history-section">
+    <h4>🕘 تاریخچه گفت‌وگوها</h4>
+
+ <button type="button" class="new-chat-btn" onclick="startNewChat()">
+        ＋ گفت‌وگوی جدید
+    </button>
+
+    <div id="chatHistory">
+        <p class="history-empty">هنوز گفت‌وگویی ثبت نشده است.</p>
+    </div>
+</div>
+        <button type="button" class="theme-button" id="themeToggle">
+            ☀️ تغییر تم
+        </button>
+
+        <div style="margin-top:30px; color:var(--muted); line-height:2;">
+            <h4 style="color:var(--purple-light); margin-bottom:12px;">
+                امکانات StudyMind
+            </h4>
+
+            <p>📚 کمک درسی</p>
+            <p>🧮 حل تمرین</p>
+            <p>📝 ساخت آزمون</p>
+            <p>🎯 برنامه‌ریزی مطالعه</p>
+            <p>📊 راهنمای پیشرفت</p>
+        </div>
+
+        <div style="margin-top:auto; padding-top:30px; color:var(--muted); font-size:12px;">
+            StudyMind AI
+            <br>
+            همراه هوشمند یادگیری تو 💜
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+   
+<section class="welcome-hero">
+
+    <div class="hero-robot">
+    <img
+        src="{{ url_for('static', filename='images/robot.png') }}"
+        alt="ربات هوشمند StudyMind"
+        class="robot-image"
+    >
+</div>
+
+    <div class="hero-content">
+        <span class="hero-label">✦ AI LEARNING ASSISTANT</span>
+
+        <h1>
+            سلام! به StudyMind خوش اومدی
+            <span>👋</span>
+        </h1>
+
+        <p>
+            من اینجام تا در یادگیری، حل تمرین،
+            آمادگی امتحان و پیشرفت درسی کمکت کنم.
+            هر سؤالی داری بپرس!
+        </p>
+
+        <div class="hero-tags">
+            <span>⚡ پاسخ سریع</span>
+            <span>🎯 کمک درسی</span>
+            <span>⭐ یادگیری هوشمند</span>
+        </div>
+    </div>
+
+</section>
+
+        <section class="chat">
+
+            <div class="chat-header">
+                <div>
+                    <h2>گفت‌وگو با دستیار هوشمند</h2>
+                    <p id="aiStatus">آماده برای یادگیری و پاسخ‌گویی</p>
+                </div>
+
+                <span class="online-status">● آنلاین</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="ai-message">
+                    <div class="avatar">🤖</div>
+
+                    <div class="message">
+                        سلام! 🌟
+                        من دستیار هوشمند StudyMind هستم.
+                        امروز دوست داری چه چیزی یاد بگیری؟
+                    </div>
+                </div>
+
+            </div>
+
+<div class="suggestions">
+
+    <h3>✨ پیشنهادهای سریع</h3>
+
+    <div class="suggestion-grid">
+
+        <button class="suggestion-card" type="button" data-prompt="لطفاً یک آزمون تستی از درس ریاضی برای من بساز.">
+            <span>📝</span>
+            <strong>ساخت آزمون</strong>
+            <small>خودت رو امتحان کن</small>
+        </button>
+
+        <button class="suggestion-card" type="button" data-prompt="این مسئله ریاضی را مرحله به مرحله و ساده توضیح بده.">
+            <span>✏️</span>
+            <strong>حل تمرین</strong>
+            <small>با توضیح کامل</small>
+        </button>
+
+        <button class="suggestion-card" type="button" data-prompt="یک برنامه مطالعه مناسب برای من پیشنهاد بده.">
+            <span>📊</span>
+            <strong>برنامه‌ریزی</strong>
+            <small>مدیریت زمان مطالعه</small>
+        </button>
+
+        <button class="suggestion-card" type="button" data-prompt="یک مفهوم علمی را با مثال ساده برای من توضیح بده.">
+            <span>🧪</span>
+            <strong>یادگیری مفاهیم</strong>
+            <small>یادگیری آسان‌تر</small>
+        </button>
+
+    </div>
+</div>
+
+            <div class="typing" id="typing" hidden>
+                🤖 در حال فکر کردن...
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="سؤالت رو اینجا بنویس..."
+                    autocomplete="off"
+                >
+
+                <button
+                    id="sendButton"
+                    onclick="sendMessage()"
+                >
+                    ارسال ↑
+                </button>
+
+            </div>
+
+            <div class="chat-footer">
+                قدرت گرفته از StudyMind AI 💜
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+    const typing = document.getElementById("typing");
+    const button = document.getElementById("sendButton");
+    const status = document.getElementById("aiStatus");
+
+    const text = input.value.trim();
+
+    if (!text || button.disabled) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "user-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "👤";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message";
+    bubble.textContent = text;
+
+    userMessage.append(avatar, bubble);
+    messages.appendChild(userMessage);
+
+    input.value = "";
+    input.disabled = true;
+    button.disabled = true;
+    typing.hidden = false;
+    status.textContent = "در حال دریافت پاسخ...";
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch("/api/ai/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "خطا در دریافت پاسخ");
+        }
+
+        const aiMessage = document.createElement("div");
+        aiMessage.className = "ai-message";
+
+        const aiAvatar = document.createElement("div");
+        aiAvatar.className = "avatar";
+        aiAvatar.textContent = "🤖";
+
+        const aiBubble = document.createElement("div");
+        aiBubble.className = "message";
+        aiBubble.textContent = data.reply;
+
+        aiMessage.append(aiAvatar, aiBubble);
+        messages.appendChild(aiMessage);
+
+        status.textContent = "دستیار هوشمند آماده گفت‌وگو است";
+
+    } catch (error) {
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "ai-message";
+
+        const errorBubble = document.createElement("div");
+        errorBubble.className = "message";
+        errorBubble.textContent = "خطا: " + error.message;
+
+        errorMessage.appendChild(errorBubble);
+        messages.appendChild(errorMessage);
+
+        status.textContent = "مشکل در ارتباط با هوش مصنوعی";
+
+    } finally {
+        typing.hidden = true;
+        input.disabled = false;
+        button.disabled = false;
+        input.focus();
+        messages.scrollTop = messages.scrollHeight;
+    }
+}
+
+document.getElementById("chatInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+);
+// StudyMind AI Theme
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("studymind-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "🌙 تم تاریک";
+} else {
+    themeToggle.textContent = "☀️ تم روشن";
+}
+
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("light-theme");
+
+    const isLight = document.body.classList.contains("light-theme");
+
+    localStorage.setItem(
+        "studymind-theme",
+        isLight ? "light" : "dark"
+    );
+
+    themeToggle.textContent = isLight
+        ? "🌙 تم تاریک"
+        : "☀️ تم روشن";
+});
+// اتصال کارت‌های پیشنهاد به چت
+document.querySelectorAll(".suggestion-card").forEach(card => {
+    card.addEventListener("click", function () {
+        const prompt = this.dataset.prompt;
+
+        const input = document.getElementById("chatInput");
+
+        input.value = prompt;
+
+        sendMessage();
+    });
+});
+// شروع گفت‌وگوی جدید
+function startNewChat() {
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+
+    chatMessages.innerHTML = `
+        <div class="ai-message">
+            <div class="avatar">🤖</div>
+            <div class="message">
+                سلام! 🌟 من دستیار هوشمند StudyMind هستم.
+                امروز دوست داری چه چیزی یاد بگیری؟
+            </div>
+        </div>
+    `;
+
+    chatInput.value = "";
+    document.getElementById("typing").hidden = true;
+document.getElementById("aiStatus").textContent = "آماده برای یادگیری و پاسخ‌گویی";
+}
+</script>
+</body>
+</html>

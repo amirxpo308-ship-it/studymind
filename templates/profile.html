@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMind - My Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080318;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #c69aff;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    background: #44206c;
+    padding: 10px 16px;
+    border-radius: 10px;
+}
+
+.profile-card {
+    background: #160d29;
+    border: 1px solid #513375;
+    border-radius: 22px;
+    padding: 30px;
+}
+
+.avatar-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #352052;
+    border: 3px solid #b77aff;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.avatar-section label {
+    display: inline-block;
+    background: #713cc0;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#avatar {
+    display: none;
+}
+
+h2 {
+    color: #c69aff;
+    margin: 25px 0 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #ddd0f3;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #60428c;
+    border-radius: 10px;
+    background: #0d071a;
+    color: white;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #bd72ff;
+}
+
+.save-btn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px;
+    background: linear-gradient(90deg, #8b45e8, #bd72ff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🧠 StudyMind</h1>
+        <a href="/dashboard">بازگشت به داشبورد</a>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="avatar-section">
+      {% if profile.avatar_filename %}
+<img
+    id="avatarPreview"
+    class="avatar"
+    src="{{ url_for('static', filename='uploads/avatars/' ~ profile.avatar_filename) }}"
+>
+{% else %}
+<img
+    id="avatarPreview"
+    class="avatar"
+    src="{{ url_for('static', filename='default-avatar.png') }}"
+>
+{% endif %}     
+
+            <h2>{{ profile.username }}</h2>
+
+            <label for="avatar">📷 انتخاب عکس پروفایل</label>
+            <input
+                type="file"
+                id="avatar"
+                accept="image/png,image/jpeg,image/webp"
+            >
+        </div>
+
+        <form id="profileForm">
+
+            <h2>اطلاعات شخصی</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>نام و نام خانوادگی</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        maxlength="100"
+                        value="{{ profile.full_name }}"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>نام کاربری</label>
+                    <input
+                        type="text"
+                        value="{{ profile.username }}"
+                        disabled
+                    >
+                </div>
+
+                <div class="field">
+                    <label>پایه تحصیلی</label>
+                    <input
+                        type="text"
+                        id="grade"
+                        maxlength="50"
+                        value="{{ profile.grade }}"
+                        placeholder="مثلاً هشتم"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>نام مدرسه</label>
+                    <input
+                        type="text"
+                        id="school"
+                        maxlength="120"
+                        value="{{ profile.school }}"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label>درباره من</label>
+                    <textarea
+                        id="bio"
+                        maxlength="500"
+                    >{{ profile.bio }}</textarea>
+                </div>
+
+            </div>
+
+            <h2>تنظیمات مطالعه</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>زبان برنامه</label>
+                    <select id="language">
+                        <option value="fa" {% if profile.language == 'fa' %}selected{% endif %}>فارسی</option>
+                        <option value="en" {% if profile.language == 'en' %}selected{% endif %}>English</option>
+                        <option value="ar" {% if profile.language == 'ar' %}selected{% endif %}>العربية</option>
+                        <option value="fr" {% if profile.language == 'fr' %}selected{% endif %}>Français</option>
+                        <option value="de" {% if profile.language == 'de' %}selected{% endif %}>Deutsch</option>
+                        <option value="es" {% if profile.language == 'es' %}selected{% endif %}>Español</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>تم برنامه</label>
+                    <select id="theme">
+                        <option value="dark" {% if profile.theme == 'dark' %}selected{% endif %}>تاریک</option>
+                        <option value="light" {% if profile.theme == 'light' %}selected{% endif %}>روشن</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>هدف روزانه مطالعه (دقیقه)</label>
+                    <input
+                        type="number"
+                        id="daily_goal"
+                        min="5"
+                        max="1440"
+                        value="{{ profile.daily_goal }}"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>درس‌های مورد علاقه</label>
+                    <input
+                        type="text"
+                        id="favorite_subjects"
+                        value="{{ profile.favorite_subjects | join(', ') }}"
+                        placeholder="ریاضی، علوم، فارسی"
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                💾 ذخیره تغییرات
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+const avatarInput = document.getElementById("avatar");
+
+avatarInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("حجم عکس باید کمتر از ۲ مگابایت باشد.");
+        this.value = "";
+        return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    document.getElementById("avatarPreview").src = previewUrl;
+});
+
+document.getElementById("profileForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+    message.textContent = "در حال ذخیره...";
+
+    const data = {
+        full_name: document.getElementById("full_name").value,
+        grade: document.getElementById("grade").value,
+        school: document.getElementById("school").value,
+        bio: document.getElementById("bio").value,
+        language: document.getElementById("language").value,
+        theme: document.getElementById("theme").value,
+        daily_goal: document.getElementById("daily_goal").value,
+        favorite_subjects: document.getElementById("favorite_subjects").value
+    };
+
+    const formData = new FormData();
+
+    formData.append("profile", JSON.stringify(data));
+
+    if (avatarInput.files[0]) {
+        formData.append("avatar", avatarInput.files[0]);
+    }
+
+    try {
+        const response = await fetch("/api/profile", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.style.color = "#ff9b9b";
+            message.textContent = result.error || "ذخیره انجام نشد.";
+            return;
+        }
+
+        message.style.color = "#8dffb0";
+        message.textContent = "پروفایل با موفقیت ذخیره شد!";
+
+        if (result.avatar_url) {
+            document.getElementById("avatarPreview").src =
+                result.avatar_url + "?t=" + Date.now();
+        }
+
+    } catch (error) {
+        message.style.color = "#ff9b9b";
+        message.textContent = "ارتباط با سرور برقرار نشد.";
+    }
+});
+</script>
+
+</body>
+</html>
