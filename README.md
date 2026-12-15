@@ -90,3 +90,4 @@ py server.py
 ساخته‌شده با علاقه به فناوری، برنامه‌نویسی و آموزش.
 
 **StudyMind — Learn Smarter, Grow Faster!**
+
